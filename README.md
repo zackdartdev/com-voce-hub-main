@@ -1,34 +1,32 @@
-# Grupo Com Você · site institucional
+# Grupo Com Você · Company website
 
-Página em React e TypeScript. [Index.tsx](src/pages/Index.tsx) reúne as áreas de atuação, parcerias e contato. O formulário usa React Hook Form e Zod antes de chamar uma função do Supabase.
+A React and TypeScript website. [Index.tsx](src/pages/Index.tsx) brings together business areas, partnerships and contact information. React Hook Form and Zod validate submissions before calling Supabase. Use Node.js and npm. Open the URL printed by the development server.
 
-## No terminal
+## Terminal
 
-Na raiz do repositório, execute os comandos abaixo.
+Run these commands from the repository root.
 
 ```sh
 npm ci
-# Compilar antes de iniciar o servidor de desenvolvimento
+# Build before starting the development server
 npm run build
 npm run dev
 ```
 
-## Notas de desenvolvimento
+## Development notes
 
-Abra o endereço que o Vite imprimir no terminal. Use Node.js e npm.
+Start with the Branches component when adding a business area. If it requires a new contact subject, update the validation schema and check the payload in [Contact.tsx](src/components/Contact.tsx).
 
-Para acrescentar uma área de atuação, comece pelo componente Branches. Se a mudança exigir um novo assunto no formulário, confira o esquema de validação e o corpo enviado em [Contact.tsx](src/components/Contact.tsx).
+### Trace a contact request
 
-### Caminho de uma mensagem
-
-1. O formulário valida os campos no navegador.
-2. O cliente chama `send-contact-email`. A implementação fica em [supabase/functions](supabase/functions/).
-3. Se a chamada falhar, compare o nome dos campos com o contrato da função. Se ela nem aparecer na aba Rede, comece pela validação.
+1. The browser validates the fields.
+2. The client calls `send-contact-email`. The implementation lives in [supabase/functions](supabase/functions/).
+3. If the function fails, compare the payload field names with its contract. If the Network panel shows no request, start with form validation.
 
 ```sh
-# Localizar o ponto de integração e verificar o código
+# Locate the integration point and run the linter
 git grep -n send-contact-email -- src/components/Contact.tsx
 npm run lint
 ```
 
-O servidor do Vite não inicia a função remota. Use dados fictícios e mantenha credenciais administrativas fora do front-end.
+Vite serves the frontend. The remote function runs separately. Use dummy data and keep administrative credentials out of the client.

@@ -41,7 +41,7 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      // O formulário usa name e phone. A função recebe nome e telefone.
+      // Map the form fields name and phone to the API keys nome and telefone.
       const { error } = await supabase.functions.invoke('send-contact-email', {
         body: {
           nome: data.name,
