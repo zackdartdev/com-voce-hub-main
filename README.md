@@ -1,73 +1,34 @@
-# Welcome to your Lovable project
+# Grupo Com Você · site institucional
 
-## Project info
+Página em React e TypeScript. [Index.tsx](src/pages/Index.tsx) reúne as áreas de atuação, parcerias e contato. O formulário usa React Hook Form e Zod antes de chamar uma função do Supabase.
 
-**URL**: https://lovable.dev/projects/563cd47b-96b8-48c7-b22a-7b567d04f5ff
+## No terminal
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/563cd47b-96b8-48c7-b22a-7b567d04f5ff) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Na raiz do repositório, execute os comandos abaixo.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
+# Compilar antes de iniciar o servidor de desenvolvimento
+npm run build
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Notas de desenvolvimento
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Abra o endereço que o Vite imprimir no terminal. Use Node.js e npm.
 
-**Use GitHub Codespaces**
+Para acrescentar uma área de atuação, comece pelo componente Branches. Se a mudança exigir um novo assunto no formulário, confira o esquema de validação e o corpo enviado em [Contact.tsx](src/components/Contact.tsx).
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Caminho de uma mensagem
 
-## What technologies are used for this project?
+1. O formulário valida os campos no navegador.
+2. O cliente chama `send-contact-email`. A implementação fica em [supabase/functions](supabase/functions/).
+3. Se a chamada falhar, compare o nome dos campos com o contrato da função. Se ela nem aparecer na aba Rede, comece pela validação.
 
-This project is built with:
+```sh
+# Localizar o ponto de integração e verificar o código
+git grep -n send-contact-email -- src/components/Contact.tsx
+npm run lint
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/563cd47b-96b8-48c7-b22a-7b567d04f5ff) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+O servidor do Vite não inicia a função remota. Use dados fictícios e mantenha credenciais administrativas fora do front-end.
